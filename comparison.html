@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Comparison Example - Real vs Tampered Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">SIH26188 | DocuVerify AI</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="demo.html">Real vs Fake Demo</a>
+    <a href="comparison.html" class="active">Comparison Example</a>
+    <a href="how-we-work.html">How We Work</a>
+    <a href="help-desk.html">Help Desk</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Detailed Comparison Example: Real Document vs. Tampered Document</h2>
+  <p>This comparison table demonstrates how our screening logic evaluates each parameter of a travel document.</p>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Screening Parameter</th>
+          <th>Real Document (Sample A)</th>
+          <th>Tampered Document (Sample B)</th>
+          <th>How AI Flags It</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Passport Number</strong></td>
+          <td>X1234567 (Matches MRZ)</td>
+          <td>Z9845120 (MRZ still says X1234567)</td>
+          <td>Cross-checks printed OCR text against MRZ string.</td>
+        </tr>
+        <tr>
+          <td><strong>Holder Name</strong></td>
+          <td>ARJUN KUMAR</td>
+          <td>RAHUL SHARMA (Font weight differs)</td>
+          <td>Detects font mismatch and MRZ surname conflict.</td>
+        </tr>
+        <tr>
+          <td><strong>Date of Birth (DOB)</strong></td>
+          <td>10-05-1999 (MRZ: 990510)</td>
+          <td>14-08-1995 (MRZ: 990510)</td>
+          <td>DOB digits in visual zone do not match YYMMDD in MRZ.</td>
+        </tr>
+        <tr>
+          <td><strong>Photograph Integrity</strong></td>
+          <td>Uniform lighting & background</td>
+          <td>Sharp rectangular cut-paste border</td>
+          <td>Error Level Analysis (ELA) spots pasted photo layer.</td>
+        </tr>
+        <tr>
+          <td><strong>Visa / Immigration Stamp</strong></td>
+          <td>Crisp ink bleed & valid alignment</td>
+          <td>Pixelated digital stamp overlay</td>
+          <td>Edge & color histogram check reveals forged stamp.</td>
+        </tr>
+        <tr>
+          <td><strong>Final Risk Score</strong></td>
+          <td><strong style="color:green;">5 / 100 (Verified Real)</strong></td>
+          <td><strong style="color:red;">90 / 100 (Fake / Blocked)</strong></td>
+          <td>Instant risk score calculation with zero delay.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br>
+    <a href="login.html" class="btn">Test Your Own Sample in Evaluator</a>
+  </div>
+</div>
+
+
+
+</body>
+</html>

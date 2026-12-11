@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - SIH26188</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">SIH26188 | DocuVerify AI</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="demo.html">Real vs Fake Demo</a>
+    <a href="comparison.html">Comparison Example</a>
+    <a href="how-we-work.html">How We Work</a>
+    <a href="help-desk.html">Help Desk</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html" class="active">Sign Up</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="form-box">
+    <h2>Create New User ID</h2>
+    <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">
+      Register a new account. Your User ID will be saved in the Admin database and can be used for future logins.
+    </p>
+
+    <form onsubmit="registerUser(event)">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="regName" required placeholder="Enter your full name">
+      </div>
+      <div class="form-group">
+        <label>Create Username / User ID</label>
+        <input type="text" id="regUser" required placeholder="Choose a unique username">
+      </div>
+      <div class="form-group">
+        <label>Create Password</label>
+        <input type="password" id="regPass" required placeholder="Create a password">
+      </div>
+      <button type="submit" class="btn" style="width:100%;">Register User ID</button>
+    </form>
+
+    <p id="regMsg" style="margin-top:12px; font-weight:bold; font-size:14px;"></p>
+
+    <hr style="margin: 15px 0;">
+    <p style="font-size: 13px;">Already registered? <a href="login.html">Login here</a></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

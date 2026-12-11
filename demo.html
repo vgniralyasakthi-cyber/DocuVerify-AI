@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Demonstration - Real vs Fake Passport</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">SIH26188 | DocuVerify AI</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="demo.html" class="active">Real vs Fake Demo</a>
+    <a href="comparison.html">Comparison Example</a>
+    <a href="how-we-work.html">How We Work</a>
+    <a href="help-desk.html">Help Desk</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Side-by-Side Passport Demonstration (Authentic vs. Tampered)</h2>
+  <p>Below is a visual demonstration showing how our screening system spots forgery across visual fields and the Machine Readable Zone (MRZ).</p>
+
+  <div class="grid-2">
+    <!-- REAL PASSPORT -->
+    <div class="passport-box passport-valid">
+      <div class="passport-header" style="color:#166534;">
+        REPUBLIC OF INDIA — AUTHENTIC PASSPORT (RISK SCORE: 5/100)
+      </div>
+      <div class="passport-body">
+        <div class="photo-box" style="border-color:#16a34a; color:#166534;">
+          ORIGINAL<br>BIOMETRIC<br>PHOTO<br>(Verified)
+        </div>
+        <div class="passport-details">
+          <p><strong>Type:</strong> P &nbsp;|&nbsp; <strong>Code:</strong> IND</p>
+          <p><strong>Passport No:</strong> X1234567</p>
+          <p><strong>Surname:</strong> KUMAR</p>
+          <p><strong>Given Name:</strong> ARJUN</p>
+          <p><strong>Date of Birth:</strong> 10/05/1999</p>
+          <p><strong>Place of Issue:</strong> CHENNAI</p>
+          <p><strong>Visa Stamp:</strong> Valid Official Seal (Intact)</p>
+        </div>
+      </div>
+      <div class="mrz-code">
+        P&lt;INDKUMAR&lt;&lt;ARJUN&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+        X12345678IND9905104M2905102&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;04
+      </div>
+      <p style="margin-top:10px; color:#166534; font-weight:bold;">
+        ✔ Result: OCR text matches MRZ line 100%. No pixel tampering found.
+      </p>
+    </div>
+
+    <!-- FAKE / TAMPERED PASSPORT -->
+    <div class="passport-box passport-fake">
+      <div class="passport-header" style="color:#991b1b;">
+        REPUBLIC OF INDIA — TAMPERED PASSPORT (RISK SCORE: 90/100)
+      </div>
+      <div class="passport-body">
+        <div class="photo-box" style="border-color:#dc2626; background:#fecaca; color:#991b1b;">
+          ALTERED<br>PHOTO<br>(Edge Paste<br>Detected)
+        </div>
+        <div class="passport-details">
+          <p><strong>Type:</strong> P &nbsp;|&nbsp; <strong>Code:</strong> IND</p>
+          <p><strong>Passport No:</strong> <span class="tamper-highlight">Z9845120 (Edited)</span></p>
+          <p><strong>Surname:</strong> <span class="tamper-highlight">SHARMA</span></p>
+          <p><strong>Given Name:</strong> <span class="tamper-highlight">RAHUL</span></p>
+          <p><strong>Date of Birth:</strong> <span class="tamper-highlight">14/08/1995 (Modified)</span></p>
+          <p><strong>Place of Issue:</strong> CHENNAI</p>
+          <p><strong>Visa Stamp:</strong> <span class="tamper-highlight">Blurred / Forged Overlay</span></p>
+        </div>
+      </div>
+      <div class="mrz-code">
+        P&lt;IND<span style="color:#f87171;">KUMAR&lt;&lt;ARJUN</span>&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+        <span style="color:#f87171;">X1234567</span>8IND<span style="color:#f87171;">990510</span>4M2905102&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;04
+      </div>
+      <p style="margin-top:10px; color:#991b1b; font-weight:bold;">
+        ✖ Alert: Printed Name, DOB & Passport No do NOT match the bottom MRZ code!
+      </p>
+    </div>
+  </div>
+</div>
+
+
+
+</body>
+</html>

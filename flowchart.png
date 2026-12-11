@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="SIH FLOWCHART"/>
+        <attribute name="authors" value="VPGOPINATH"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-11 12:56:27 PM"/>
+        <attribute name="created" value="VlBHT1BJTkFUSDtERVNLVE9QLTVIVFFMN0M7MjAyNi0wOS0yMzsxMTozODo0NCBBTTszMTEz"/>
+        <attribute name="edited" value="VlBHT1BJTkFUSDtERVNLVE9QLTVIVFFMN0M7MjAyNi0xMi0xMTsxMjo1NjoyNyBQTTs4OzMyMzY="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <output expression="&quot;AI BASED FAKE IDENTITY DOCUMENTATION SCREENING SYSTEM&quot;" newline="True"/>
+            <output expression="&quot;==========================================================&quot;" newline="True"/>
+            <declare name="dtype, risklevel" type="String" array="False" size=""/>
+            <declare name="dvalid, mrzvalid, forenissue, facematch, selfiequality, midentity" type="Boolean" array="False" size=""/>
+            <declare name="riskscore" type="Integer" array="False" size=""/>
+            <output expression="&quot;enter document type:&quot;" newline="True"/>
+            <output expression="&quot;1.PASSPORT&quot;" newline="True"/>
+            <output expression="&quot;2.NATIONAL ID&quot;" newline="True"/>
+            <output expression="&quot;3.DRIVING LICENSE&quot;" newline="True"/>
+            <output expression="&quot;4.VOTER ID&quot;" newline="True"/>
+            <output expression="&quot;5.PAN CARD&quot;" newline="True"/>
+            <input variable="dtype"/>
+            <output expression="&quot;==========================================================&quot;" newline="True"/>
+            <output expression="&quot;check for  document validity:&quot;" newline="True"/>
+            <input variable="dvalid"/>
+            <output expression="&quot;check for  MRZ validity:&quot;" newline="True"/>
+            <input variable="mrzvalid"/>
+            <output expression="&quot;check for forensic issue:&quot;" newline="True"/>
+            <input variable="forenissue"/>
+            <output expression="&quot;check face match validity:&quot;" newline="True"/>
+            <input variable="facematch"/>
+            <output expression="&quot;check for  selfie quality:&quot;" newline="True"/>
+            <input variable="selfiequality"/>
+            <output expression="&quot;check for multiple identity:&quot;" newline="True"/>
+            <input variable="midentity"/>
+            <assign variable="riskscore" expression="0"/>
+            <if expression="dvalid=false">
+                <then>
+                    <assign variable="riskscore" expression="riskscore+10"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="mrzvalid=false">
+                <then>
+                    <assign variable="riskscore" expression="riskscore+20"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="forenissue=true">
+                <then>
+                    <assign variable="riskscore" expression="riskscore+20"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="facematch=false">
+                <then>
+                    <assign variable="riskscore" expression="riskscore+20"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="selfiequality=false">
+                <then>
+                    <assign variable="riskscore" expression="riskscore+5"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="midentity=true">
+                <then>
+                    <assign variable="riskscore" expression="riskscore+25"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="riskscore&gt;=50">
+                <then>
+                    <assign variable="risklevel" expression="&quot;HIGH&quot;"/>
+                </then>
+                <else>
+                    <if expression="riskscore&gt;=25">
+                        <then>
+                            <assign variable="risklevel" expression="&quot;MEDIUM&quot;"/>
+                        </then>
+                        <else>
+                            <assign variable="risklevel" expression="&quot;LOW&quot;"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <output expression="&quot;==========================================================&quot;" newline="True"/>
+            <if expression="riskscore&gt;=50">
+                <then>
+                    <output expression="&quot;further verification required&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="riskscore&gt;=25">
+                        <then>
+                            <output expression="&quot;manual review recommended&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <output expression="&quot;low risk&quot;" newline="True"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <output expression="&quot;Riskscore:&quot;&amp;riskscore" newline="True"/>
+            <output expression="&quot;risklevel:&quot;&amp;risklevel" newline="True"/>
+            <output expression="&quot;screening completed&quot;" newline="True"/>
+            <output expression="&quot;=========================================================&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

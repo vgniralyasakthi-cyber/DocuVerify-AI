@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - SIH26188</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">SIH26188 | DocuVerify AI</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="demo.html">Real vs Fake Demo</a>
+    <a href="comparison.html">Comparison Example</a>
+    <a href="how-we-work.html">How We Work</a>
+    <a href="help-desk.html">Help Desk</a>
+    <a href="login.html" class="active">Login</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="form-box">
+    <h2>Officer / User Login</h2>
+    <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">
+      Enter your registered username and password to access the document screening portal.
+    </p>
+
+    <form id="userLoginForm">
+      <div class="form-group">
+        <label>Username / User ID</label>
+        <input type="text" id="loginUser" required placeholder="Enter username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" required placeholder="Enter password">
+      </div>
+      <button type="submit" class="btn" style="width:100%;">Login to Screening Portal</button>
+    </form>
+
+    <p id="loginMsg" style="margin-top:12px; font-weight:bold; font-size:14px;"></p>
+
+    <hr style="margin: 15px 0;">
+    <p style="font-size: 13px;">Don't have an account? <a href="signup.html">Sign Up here</a></p>
+  </div>
+</div>
+
+<script>
+  if (!localStorage.getItem("sih_users")) {
+    localStorage.setItem("sih_users", JSON.stringify([
+      { username: "officer1", password: "user123", name: "Default Officer", created: "System Default" }
+    ]));
+  }
+
+  document.getElementById("userLoginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const uInput = document.getElementById("loginUser").value.trim();
+    const pInput = document.getElementById("loginPass").value.trim();
+    const msg = document.getElementById("loginMsg");
+
+    const users = JSON.parse(localStorage.getItem("sih_users")) || [];
+    const matchedUser = users.find(
+      u => u.username.toLowerCase() === uInput.toLowerCase() && u.password === pInput
+    );
+
+    if (matchedUser) {
+      localStorage.setItem("loggedInUser", matchedUser.username);
+      msg.style.color = "green";
+      msg.innerText = "Login successful! Redirecting to Document Upload...";
+
+      const targetUrl = new URL("dashboard.html", window.location.href).href;
+      window.location.assign(targetUrl);
+    } else {
+      msg.style.color = "red";
+      msg.innerText = "Invalid username or password. Access denied.";
+    }
+  });
+</script>
+</body>
+</html>

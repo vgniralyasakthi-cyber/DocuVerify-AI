@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - SIH26188</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">SIH26188 | Admin Control</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="demo.html">Real vs Fake Demo</a>
+    <a href="comparison.html">Comparison Example</a>
+    <a href="how-we-work.html">How We Work</a>
+    <a href="help-desk.html">Help Desk</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="admin.html" class="active">Admin</a>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- ADMIN PASSWORD GATE -->
+  <div id="adminLoginSection" class="form-box">
+    <h2>Admin Authentication</h2>
+    <p style="font-size:13px; color:#64748b; margin-bottom:15px;">
+      Enter the separate Admin Password to view stored User IDs and screening history.
+    </p>
+    <form onsubmit="verifyAdmin(event)">
+      <div class="form-group">
+        <label>Admin Password</label>
+        <input type="password" id="adminPassInput" required placeholder="Enter admin password">
+      </div>
+      <button type="submit" class="btn" style="width:100%;">Unlock Admin Dashboard</button>
+    </form>
+    <p id="adminErr" style="color:red; font-weight:bold; margin-top:10px;"></p>
+    <p style="font-size:12px; color:#64748b; margin-top:8px;"> </p>
+  </div>
+
+  <!-- ADMIN CONTENT (HIDDEN UNTIL PASSWORD VERIFIED) -->
+  <div id="adminPanelSection" style="display:none;">
+    <h2>Admin Database — Registered User IDs</h2>
+    <p>All users created via the Sign Up page are automatically stored below:</p>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>User ID / Username</th>
+            <th>Full Name</th>
+            <th>Password</th>
+            <th>Created On</th>
+          </tr>
+        </thead>
+        <tbody id="userListBody"></tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:30px;">Document Screening Logs</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Passport No</th>
+            <th>Candidate Name</th>
+            <th>Risk Score</th>
+            <th>Verdict</th>
+            <th>Screened By</th>
+          </tr>
+        </thead>
+        <tbody id="scanLogBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
